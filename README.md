@@ -18,7 +18,12 @@ In comparison, local variables, such as variables initialized within a function,
 
 `realloc` returns a pointer to a newly allocated memory with the new `size`. The contents of the new object will be the same as the old object until min(size_old, size_new).
 
-3. What does fork and exec do?
+3. What does `fork` and `exec` do?
+```c
+pid_t fork(void);
+int execvp(const char *file, char *const argv[]);
+```
+`fork` creates a clone of the calling process. The fork function returns the unique process ID of the child process to the parent process but returns 0 to the child process, assuming the fork was successful. Then, the child process is able to use the `exec` function to replace its current process image with a new process image. On the other hand, the parent process uses `wait` or in this case, `waitpid` to wait for the specific child process to return a status code. When the child process finishes its execution or terminates, the parent process receives the status and continues its own execution, in this case, waiting for the next command from the user.
 
 ## To implement:
 * history
